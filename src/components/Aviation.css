@@ -1,0 +1,623 @@
+/* ==========================================================================
+   Aviation.css - Department of Aviation Stylesheet
+   Mirrors Logistics.css / FireSafety.css design system & responsive architecture:
+   - Warm Linen Background: #faf8f5
+   - Primary Brand Red: #dc2626 (hover: #b91c1c, active: #991b1b)
+   - Accent Aviation Orange: #ea580c (accent light: #fb923c)
+   - Dark Foundation: #12080a
+   - Surface White: #ffffff
+   - Border Subtle: rgba(231, 229, 228, 0.9) (stone-200)
+   ========================================================================== */
+
+:root {
+  --av-bg: #faf8f5;
+  --av-primary: #dc2626;
+  --av-primary-hover: #b91c1c;
+  --av-primary-dark: #991b1b;
+  --av-accent-orange: #ea580c;
+  --av-accent-light: #fb923c;
+  --av-dark: #12080a;
+  --av-card-bg: #ffffff;
+  --av-border-stone: rgba(231, 229, 228, 0.9);
+  --av-text-heading: #1c1917;
+  --av-text-muted: #57534e;
+  --av-radius-3xl: 1.5rem;
+  --av-radius-full: 9999px;
+  --av-transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Page Container (overflow-x: clip preserves position: sticky) */
+.av-page {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--av-bg);
+  color: var(--av-text-heading);
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   1. HERO BANNER SECTION
+   ========================================================================== */
+.av-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--av-dark);
+  color: #ffffff;
+}
+
+@media (min-width: 1024px) {
+  .av-hero {
+    min-height: 100svh;
+  }
+}
+
+.av-hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.av-hero-shade-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(12, 10, 9, 0.9), rgba(12, 10, 9, 0.56) 48%, rgba(12, 10, 9, 0.22));
+  pointer-events: none;
+}
+
+.av-hero-shade-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 10, 9, 0.82), transparent, rgba(12, 10, 9, 0.4));
+  pointer-events: none;
+}
+
+.av-hero-shade-scrim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(100%, 54rem);
+  background: linear-gradient(to right, rgba(18, 8, 10, 0.92), rgba(18, 8, 10, 0.55), transparent);
+  pointer-events: none;
+}
+
+.av-hero-inner {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 6.75rem;
+  padding-bottom: 5rem;
+}
+
+.av-hero-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .av-hero-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .av-hero-inner {
+    padding-top: 7.75rem;
+    padding-bottom: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .av-hero-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .av-hero-inner {
+    min-height: 100svh;
+    align-items: flex-end;
+    padding-top: 8rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.av-hero-content {
+  width: 100%;
+  max-width: 50rem;
+  filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.85));
+}
+
+.av-hero-title {
+  max-width: 18ch;
+  font-family: var(--font-heading);
+  font-size: 2.65rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-hero);
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .av-hero-title {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .av-hero-title {
+    font-size: 5rem;
+  }
+}
+
+.av-hero-subtitle {
+  margin-top: 1.5rem;
+  max-width: 38.5rem;
+  font-size: 1rem;
+  line-height: 1.625;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (min-width: 640px) {
+  .av-hero-subtitle {
+    font-size: 1.0625rem;
+  }
+}
+
+.av-hero-actions {
+  margin-top: 2rem;
+  max-width: 38.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.av-btn-primary {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+  border-radius: var(--av-radius-full);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background-color: var(--av-primary);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: 0 10px 25px -5px rgba(69, 10, 10, 0.4);
+  transition: var(--av-transition-smooth);
+}
+
+.av-btn-primary:hover {
+  background-color: var(--av-primary-hover);
+}
+
+.av-btn-glass {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: var(--av-radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  transition: var(--av-transition-smooth);
+}
+
+.av-btn-glass:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   2. SHARED SECTION CONTAINER
+   ========================================================================== */
+.av-section-container {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .av-section-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .av-section-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* ==========================================================================
+   3. "KEY INSTITUTIONAL HIGHLIGHTS" BENTO GRID
+   ========================================================================== */
+.av-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .av-bento-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.av-bento-card-tall {
+  position: relative;
+  min-height: 420px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  border: 1px solid var(--av-border-stone);
+  box-shadow: 0 4px 6px -1px rgba(28, 25, 23, 0.05);
+}
+
+@media (min-width: 640px) {
+  .av-bento-card-tall {
+    min-height: 460px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .av-bento-card-tall {
+    grid-column: span 5 / span 5;
+    min-height: 500px;
+  }
+}
+
+.av-bento-card-white {
+  border-radius: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid var(--av-border-stone);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 0%;
+  min-height: 215px;
+  overflow: hidden;
+  transition: var(--av-transition-smooth);
+}
+
+@media (min-width: 1024px) {
+  .av-bento-card-white {
+    padding: 1.75rem;
+    min-height: 225px;
+  }
+}
+
+.av-bento-card-white:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.av-bento-card-red {
+  border-radius: 1.5rem;
+  background-color: var(--av-primary);
+  color: #ffffff;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 0%;
+  min-height: 215px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(69, 10, 10, 0.2);
+  transition: var(--av-transition-smooth);
+}
+
+@media (min-width: 1024px) {
+  .av-bento-card-red {
+    padding: 1.75rem;
+    min-height: 225px;
+  }
+}
+
+.av-bento-card-red:hover {
+  background-color: var(--av-primary-hover);
+}
+
+.av-bento-card-orange {
+  border-radius: 1.5rem;
+  background-color: var(--av-accent-orange);
+  color: #ffffff;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 0%;
+  min-height: 215px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(124, 45, 18, 0.15);
+  transition: var(--av-transition-smooth);
+}
+
+@media (min-width: 1024px) {
+  .av-bento-card-orange {
+    padding: 1.75rem;
+    min-height: 225px;
+  }
+}
+
+.av-bento-card-orange:hover {
+  background-color: #c2410c;
+}
+
+.av-bento-stat-num {
+  font-family: var(--font-heading);
+  font-size: 3.25rem;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .av-bento-stat-num {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .av-bento-stat-num {
+    font-size: 4.5rem;
+  }
+}
+
+/* ==========================================================================
+   4. COURSES OFFERED & CAREER SALARY TABLES
+   ========================================================================== */
+.av-table-card {
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--av-border-stone);
+  background-color: #ffffff;
+  box-shadow: 0 4px 6px -1px rgba(28, 25, 23, 0.05);
+}
+
+.av-table-header {
+  background-color: var(--av-dark);
+  color: #ffffff;
+}
+
+.av-table-header th {
+  padding: 1rem 1.75rem;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+}
+
+.av-table-row {
+  transition: all 0.25s ease-in-out;
+  border-bottom: 1px solid var(--av-border-stone);
+  cursor: pointer;
+}
+
+.av-table-row:last-child {
+  border-bottom: none;
+}
+
+.av-table-row:hover {
+  background: linear-gradient(90deg, #dc2626 0%, #b91c1c 55%, #991b1b 100%) !important;
+  box-shadow: 0 4px 18px -2px rgba(220, 38, 38, 0.4);
+}
+
+.av-table-row:hover td {
+  color: #ffffff !important;
+}
+
+.av-table-row:hover span,
+.av-table-row:hover p {
+  color: #ffffff !important;
+}
+
+.av-table-row:hover .av-duration-pill {
+  background-color: #ffffff !important;
+  color: #dc2626 !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.av-table-row:hover .av-duration-pill svg {
+  color: #dc2626 !important;
+  stroke: #dc2626 !important;
+}
+
+.av-table-row td {
+  padding: 1.125rem 1.75rem;
+  vertical-align: middle;
+  transition: color 0.2s ease-in-out;
+}
+
+.av-duration-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: #fef2f2;
+  color: var(--av-primary);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   5. CAREER ROLES & AIRLINE RECRUITER LOGOS
+   ========================================================================== */
+.av-role-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 1rem;
+  background-color: var(--av-bg);
+  border: 1px solid rgba(231, 229, 228, 0.85);
+  color: #292524;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+}
+
+.av-role-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.av-role-pill:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #991b1b 100%);
+  border-color: #ef4444;
+  color: #ffffff !important;
+  transform: scale(1.045) translateY(-3px);
+  box-shadow: 0 14px 28px -4px rgba(220, 38, 38, 0.42), 0 6px 14px -3px rgba(220, 38, 38, 0.25);
+  z-index: 10;
+}
+
+.av-role-pill:hover::before {
+  opacity: 1;
+  transform: scale(1.4);
+}
+
+.av-role-pill:hover span {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.av-role-pill:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  transform: scale(1.18) rotate(6deg);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.av-role-pill:active {
+  transform: scale(0.98);
+  box-shadow: 0 6px 14px -2px rgba(220, 38, 38, 0.3);
+}
+
+.av-logo-card {
+  padding: 1rem;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(231, 229, 228, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 4rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.av-logo-card:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: rgba(220, 38, 38, 0.3);
+  box-shadow: 0 10px 20px -3px rgba(220, 38, 38, 0.12);
+}
+
+/* ==========================================================================
+   6. SITE TYPOGRAPHY, FONT WEIGHT & COLOR ALIGNMENT
+   DentonTest headings (700) + CircularStd body (400/500/600/700)
+   ========================================================================== */
+.av-page {
+  font-family: var(--font-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-body);
+  letter-spacing: var(--tracking-body);
+}
+
+.av-page h1,
+.av-page h2,
+.av-page h3,
+.av-page h4,
+.av-page h5,
+.av-page h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-h2);
+}
+
+.av-page .text-gradient-title {
+  font-weight: var(--weight-bold);
+}
+
+.av-page p {
+  font-weight: var(--weight-regular);
+}
+
+.av-page strong,
+.av-page b {
+  font-weight: var(--weight-bold);
+}
+
+/* Responsive refinements (small phones -> large desktops) */
+@media (max-width: 767px) {
+  .av-table-card table {
+    min-width: 640px;
+  }
+}
+
+@media (max-width: 639px) {
+  .av-hero-title {
+    font-size: clamp(2rem, 1.35rem + 4.4vw, 2.65rem);
+  }
+
+  .av-bento-card-tall {
+    min-height: 360px;
+    padding: 1.5rem;
+  }
+
+  .av-bento-stat-num {
+    font-size: 2.85rem;
+  }
+
+  .av-section-container,
+  .av-hero-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .av-hero-title {
+    font-size: 5.5rem;
+  }
+}

@@ -30,6 +30,9 @@ import { ApplyOnlineOverviewPage } from './components/ApplyOnlineOverviewPage';
 import { ExaminationCellOverviewPage } from './components/ExaminationCellOverviewPage';
 import { ContactOverviewPage } from './components/ContactOverviewPage';
 import { PlacementOverviewPage } from './components/PlacementOverviewPage';
+import { FireSafety } from './components/FireSafety';
+import { Logistics } from './components/Logistics';
+import { Aviation } from './components/Aviation';
 import { Department } from './types/university';
 
 export default function App() {
@@ -58,10 +61,19 @@ export default function App() {
     return () => observer.disconnect();
   });
 
-  const [currentPage, setCurrentPage] = useState<'home' | 'about' | 'campuses' | 'life' | 'admissions' | 'requirements' | 'fee-payment' | 'apply-online' | 'examination-cell' | 'contact' | 'placements'>(() => {
+  const [currentPage, setCurrentPage] = useState<'home' | 'about' | 'campuses' | 'life' | 'admissions' | 'requirements' | 'fee-payment' | 'apply-online' | 'examination-cell' | 'contact' | 'placements' | 'fire-safety' | 'logistics-shipping' | 'aviation'>(() => {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash.toLowerCase();
       const path = window.location.pathname.toLowerCase();
+      if (path === '/logistics-shipping' || path === '/logistics' || hash.startsWith('#logistics-shipping')) {
+        return 'logistics-shipping';
+      }
+      if (path === '/aviation' || hash.startsWith('#aviation')) {
+        return 'aviation';
+      }
+      if (path === '/fire-safety' || path === '/fire-and-safety' || hash.startsWith('#fire-safety')) {
+        return 'fire-safety';
+      }
       if (
         hash.startsWith('#placement') ||
         hash.startsWith('#/placement') ||
@@ -233,7 +245,17 @@ export default function App() {
       const hash = window.location.hash.toLowerCase();
       const path = window.location.pathname.toLowerCase();
 
-      if (
+      if (path === '/logistics-shipping' || path === '/logistics' || hash.startsWith('#logistics-shipping')) {
+        setCurrentPage('logistics-shipping');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      if (path === '/aviation' || hash.startsWith('#aviation')) {
+        setCurrentPage('aviation');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      if (path === '/fire-safety' || path === '/fire-and-safety' || hash.startsWith('#fire-safety')) {
+        setCurrentPage('fire-safety');
+      } else if (
         hash.startsWith('#placement') ||
         hash.startsWith('#/placement') ||
         hash.startsWith('#placements') ||
@@ -739,6 +761,36 @@ export default function App() {
     }
   };
 
+  const handleNavigateToFireSafety = (targetHash: string = '#fire-safety') => {
+    const isRoot = !targetHash || targetHash === '#fire-safety';
+    window.history.pushState(null, '', isRoot ? '/fire-safety' : `/fire-safety${targetHash}`);
+    setCurrentPage('fire-safety');
+    if (targetHash && targetHash !== '#fire-safety') {
+      setTimeout(() => {
+        const targetEl = document.querySelector(targetHash);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 200);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleNavigateToLogistics = (targetHash: string = '#logistics-shipping') => {
+    const isRoot = !targetHash || targetHash === '#logistics-shipping';
+    window.history.pushState(null, '', isRoot ? '/logistics-shipping' : `/logistics-shipping${targetHash}`);
+    setCurrentPage('logistics-shipping');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigateToAviation = (targetHash: string = '#aviation') => {
+    const isRoot = !targetHash || targetHash === '#aviation';
+    window.history.pushState(null, '', isRoot ? '/aviation' : `/aviation${targetHash}`);
+    setCurrentPage('aviation');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleNavigateToHome = (targetHash: string = '#home') => {
     const isRoot = !targetHash || targetHash === '#home';
     window.history.pushState(null, '', isRoot ? '/' : `/${targetHash}`);
@@ -832,6 +884,9 @@ export default function App() {
           onNavigateToApplyOnline={handleNavigateToApplyOnline}
           onNavigateToExamCell={handleNavigateToExamCell}
           onNavigateToPlacements={handleNavigateToPlacements}
+        onNavigateToFireSafety={handleNavigateToFireSafety}
+        onNavigateToLogistics={handleNavigateToLogistics}
+        onNavigateToAviation={handleNavigateToAviation}
           onNavigateToContact={handleNavigateToContact}
           onNavigateToHome={() => handleNavigateToHome('#home')}
           onSelectDepartment={(dept) => {
@@ -937,6 +992,12 @@ export default function App() {
             onNavigateToApplyOnline={handleNavigateToApplyOnline}
             initialDepartment={inquiryDepartment}
           />
+        ) : currentPage === 'logistics-shipping' ? (
+          <Logistics onOpenAdmissions={handleOpenAdmissions} />
+        ) : currentPage === 'aviation' ? (
+          <Aviation onOpenAdmissions={handleOpenAdmissions} />
+        ) : currentPage === 'fire-safety' ? (
+          <FireSafety onOpenAdmissions={handleOpenAdmissions} />
         ) : currentPage === 'placements' ? (
           <PlacementOverviewPage
             onBackToHome={() => handleNavigateToHome('#home')}
@@ -1196,6 +1257,9 @@ export default function App() {
           onNavigateToApplyOnline={handleNavigateToApplyOnline}
           onNavigateToExamCell={handleNavigateToExamCell}
           onNavigateToPlacements={handleNavigateToPlacements}
+        onNavigateToFireSafety={handleNavigateToFireSafety}
+        onNavigateToLogistics={handleNavigateToLogistics}
+        onNavigateToAviation={handleNavigateToAviation}
           onNavigateToContact={handleNavigateToContact}
         />
 

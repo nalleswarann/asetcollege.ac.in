@@ -28,6 +28,9 @@ interface FooterProps {
   onNavigateToApplyOnline?: (targetHash?: string) => void;
   onNavigateToExamCell?: (targetHash?: string) => void;
   onNavigateToPlacements?: (targetHash?: string) => void;
+  onNavigateToFireSafety?: (targetHash?: string) => void;
+  onNavigateToLogistics?: (targetHash?: string) => void;
+  onNavigateToAviation?: (targetHash?: string) => void;
   onNavigateToContact?: (targetHash?: string) => void;
 }
 
@@ -43,6 +46,9 @@ export const Footer: React.FC<FooterProps> = ({
   onNavigateToApplyOnline,
   onNavigateToExamCell,
   onNavigateToPlacements,
+  onNavigateToFireSafety,
+  onNavigateToLogistics,
+  onNavigateToAviation,
   onNavigateToContact,
 }) => {
   const scrollTo = (href: string) => {
@@ -349,7 +355,11 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollTo('#departments')}
+                  onClick={() =>
+                    onNavigateToAviation
+                      ? onNavigateToAviation('#aviation')
+                      : scrollTo('#departments')
+                  }
                   className="text-stone-300 hover:text-white hover:translate-x-1 transition-all duration-200 cursor-pointer text-left block py-0.5"
                 >
                   Aviation
@@ -358,7 +368,11 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollTo('#departments')}
+                  onClick={() =>
+                    onNavigateToLogistics
+                      ? onNavigateToLogistics('#logistics-shipping')
+                      : scrollTo('#departments')
+                  }
                   className="text-stone-300 hover:text-white hover:translate-x-1 transition-all duration-200 cursor-pointer text-left block py-0.5"
                 >
                   Logistics &amp; Shipping
@@ -367,7 +381,11 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollTo('#departments')}
+                  onClick={() =>
+                    onNavigateToFireSafety
+                      ? onNavigateToFireSafety('#fire-safety')
+                      : scrollTo('#departments')
+                  }
                   className="text-stone-300 hover:text-white hover:translate-x-1 transition-all duration-200 cursor-pointer text-left block py-0.5"
                 >
                   Fire &amp; Industrial Safety

@@ -259,8 +259,8 @@ export const AsetHeroBanner: React.FC<AsetHeroBannerProps> = ({
             {/* Desktop View (lg and above): Full-bleed edge-to-edge cinematic stretch */}
             <svg
               viewBox="0 0 2000 650"
-              className="hidden lg:block w-full lg:h-[78vh] xl:h-[84vh] select-none overflow-visible"
-              preserveAspectRatio="none"
+              className="hidden lg:block w-full lg:h-[84vh] xl:h-[90vh] select-none overflow-visible"
+              preserveAspectRatio="xMidYMid meet"
             >
               <defs>
                 <linearGradient id="asetWideGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -277,19 +277,19 @@ export const AsetHeroBanner: React.FC<AsetHeroBannerProps> = ({
 
               <text
                 x="50%"
-                y="88%"
+                y="86%"
                 textAnchor="middle"
-                textLength="96%"
-                lengthAdjust="spacingAndGlyphs"
-                fontFamily="var(--font-heading)"
-                fontWeight="900"
-                fontStyle="italic"
-                fontSize="650"
+                fontWeight="400"
+                fontStyle="normal"
+                fontSize="680"
                 fill="url(#asetWideGrad)"
                 stroke="rgba(255, 255, 255, 0.55)"
                 strokeWidth="2.5"
                 filter="url(#asetWideShadow)"
                 style={{
+                  fontFamily: "'Nasalization Rg', 'Nasalization', sans-serif",
+                  fontWeight: 400,
+                  fontStyle: 'normal',
                   letterSpacing: '0.02em',
                 }}
               >

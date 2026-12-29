@@ -2014,3 +2014,11 @@
     transition: none !important;
   }
 }
+
+@font-face {
+  font-family: 'Nasalization Rg';
+  src: url('/fonts/Nasalization_Rg.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

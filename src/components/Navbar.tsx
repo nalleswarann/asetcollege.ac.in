@@ -30,12 +30,15 @@ interface NavbarProps {
   onNavigateToApplyOnline?: (targetHash?: string) => void;
   onNavigateToExamCell?: (targetHash?: string) => void;
   onNavigateToPlacements?: (targetHash?: string) => void;
+  onNavigateToFireSafety?: (targetHash?: string) => void;
+  onNavigateToLogistics?: (targetHash?: string) => void;
+  onNavigateToAviation?: (targetHash?: string) => void;
   onNavigateToContact?: (targetHash?: string) => void;
   onNavigateToHome?: () => void;
   onSelectDepartment?: (dept: Department) => void;
   onOpenExamCell?: () => void;
   activeSection?: string;
-  currentPage?: 'home' | 'about' | 'campuses' | 'life' | 'admissions' | 'requirements' | 'fee-payment' | 'apply-online' | 'examination-cell' | 'contact' | 'placements';
+  currentPage?: 'home' | 'about' | 'campuses' | 'life' | 'admissions' | 'requirements' | 'fee-payment' | 'apply-online' | 'examination-cell' | 'contact' | 'placements' | 'fire-safety' | 'logistics-shipping' | 'aviation';
 }
 
 interface MegaMenuLink {
@@ -78,6 +81,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigateToApplyOnline,
   onNavigateToExamCell,
   onNavigateToPlacements,
+  onNavigateToFireSafety,
+  onNavigateToLogistics,
+  onNavigateToAviation,
   onNavigateToContact,
   onNavigateToHome,
   onSelectDepartment,
@@ -635,18 +641,42 @@ export const Navbar: React.FC<NavbarProps> = ({
         col1: [
           {
             label: 'Aviation',
-            href: '#departments',
-            onClick: () => handleSelectDepartmentByName('Aviation'),
+            href: '/aviation',
+            onClick: () => {
+              if (onNavigateToAviation) {
+                onNavigateToAviation('#aviation');
+                setActiveMenu(null);
+                setMobileMenuOpen(false);
+              } else {
+                handleSelectDepartmentByName('Aviation');
+              }
+            },
           },
           {
             label: 'Logistics & Shipping',
-            href: '#departments',
-            onClick: () => handleSelectDepartmentByName('Logistics'),
+            href: '/logistics-shipping',
+            onClick: () => {
+              if (onNavigateToLogistics) {
+                onNavigateToLogistics('#logistics-shipping');
+                setActiveMenu(null);
+                setMobileMenuOpen(false);
+              } else {
+                handleSelectDepartmentByName('Logistics');
+              }
+            },
           },
           {
             label: 'Fire & Industrial Safety',
-            href: '#departments',
-            onClick: () => handleSelectDepartmentByName('Safety'),
+            href: '/fire-safety',
+            onClick: () => {
+              if (onNavigateToFireSafety) {
+                onNavigateToFireSafety('#fire-safety');
+                setActiveMenu(null);
+                setMobileMenuOpen(false);
+              } else {
+                handleSelectDepartmentByName('Safety');
+              }
+            },
           },
         ],
         col2: [
